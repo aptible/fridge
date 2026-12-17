@@ -5,7 +5,7 @@ require 'json'
 
 describe Fridge::AccessToken do
   describe '#initialize' do
-    let(:private_key) { OpenSSL::PKey::RSA.new(1024) }
+    let(:private_key) { OpenSSL::PKey::RSA.new(4096) }
     let(:public_key) { OpenSSL::PKey::RSA.new(private_key.public_key) }
 
     before { Fridge.configuration.public_key = public_key.to_s }
@@ -30,7 +30,7 @@ describe Fridge::AccessToken do
     end
 
     it 'raises an error on an incorrectly signed JWT' do
-      jwt = JWT.encode({ id: 'foobar' }, OpenSSL::PKey::RSA.new(1024), 'RS512')
+      jwt = JWT.encode({ id: 'foobar' }, OpenSSL::PKey::RSA.new(2048), 'RS512')
       expect { described_class.new(jwt) }.to raise_error Fridge::InvalidToken
     end
 
@@ -64,7 +64,7 @@ describe Fridge::AccessToken do
       }
     end
 
-    let(:private_key) { OpenSSL::PKey::RSA.new(1024) }
+    let(:private_key) { OpenSSL::PKey::RSA.new(2048) }
     let(:public_key) { OpenSSL::PKey::RSA.new(private_key.public_key) }
 
     before { Fridge.configuration.private_key = private_key.to_s }
