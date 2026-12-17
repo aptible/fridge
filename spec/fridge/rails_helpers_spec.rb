@@ -12,7 +12,7 @@ describe Fridge::RailsHelpers do
   let(:organization_url) do
     "https://auth.aptible.com/users/#{SecureRandom.uuid}"
   end
-  let(:private_key) { OpenSSL::PKey::RSA.new(1024) }
+  let(:private_key) { OpenSSL::PKey::RSA.new(2048) }
   let(:public_key) { OpenSSL::PKey::RSA.new(private_key.public_key) }
 
   let(:options) do
